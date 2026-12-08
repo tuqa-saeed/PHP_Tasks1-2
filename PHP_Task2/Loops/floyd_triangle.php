@@ -1,17 +1,65 @@
+
 <?php
-echo "<div style='background-color:lightblue; color: white; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ Floyd Triangle================</div>";
-function floydTriangle($n) {
-    $num = 1;
-    for ($i = 1; $i <= $n; $i++) {
-        for ($j = 1; $j <= $i; $j++) {
-            echo $num . " ";
-            $num++;
+
+class FloydTriangle
+{
+    // Properties
+    private int $numberOfRows;
+    private int $currentNumber = 1;
+
+    // Constructor
+    public function __construct(int $numberOfRows)
+    {
+        if ($numberOfRows < 1) {
+            throw new InvalidArgumentException(
+                "Number of rows must be at least 1."
+            );
         }
-        echo "<br>";
+
+        $this->numberOfRows = $numberOfRows;
+    }
+
+    // Generate Triangle
+    public function generateTriangle(): array
+    {
+        $triangle = [];
+
+        for ($i = 1; $i <= $this->numberOfRows; $i++) {
+
+            $row = [];
+
+            for ($j = 1; $j <= $i; $j++) {
+
+                $row[] = $this->currentNumber;
+
+                $this->currentNumber++;
+            }
+
+            $triangle[] = $row;
+        }
+
+        return $triangle;
+    }
+
+    // Display Triangle
+    public function displayTriangle(): void
+    {
+        $triangle = $this->generateTriangle();
+
+        foreach ($triangle as $row) {
+
+            echo implode(" ", $row) . "<br>";
+        }
     }
 }
 
-$n = 5; 
-floydTriangle($n);
+
+// Create Object
+$floyd = new FloydTriangle(5);
+
+// Display Result
+echo "<h2>Floyd Triangle</h2>";
+
+$floyd->displayTriangle();
+
 ?>
