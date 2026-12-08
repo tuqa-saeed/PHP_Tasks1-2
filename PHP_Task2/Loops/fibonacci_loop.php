@@ -1,16 +1,63 @@
+
 <?php
-echo "<div style='background-color:lightblue; color: white; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ fibonacci Loop ================</div>";
-function fibonacciLoop($n) {
-    $fibonacci = [0, 1];
-    for ($i = 2; $i < $n; $i++) {
-        $fibonacci[$i] = $fibonacci[$i - 1] + $fibonacci[$i - 2];
+
+class Fibonacci
+{
+    // 1. Property
+    private int $numberOfTerms;
+
+    // 2. Constructor
+    public function __construct(int $numberOfTerms)
+    {
+        if ($numberOfTerms < 1) {
+            throw new InvalidArgumentException(
+                "Number of terms must be at least 1."
+            );
+        }
+
+        $this->numberOfTerms = $numberOfTerms;
     }
-    return $fibonacci;
+
+    // 3. Generate Fibonacci Sequence
+    public function generateSequence(): array
+    {
+        $sequence = [];
+
+        if ($this->numberOfTerms >= 1) {
+            $sequence[] = 0;
+        }
+
+        if ($this->numberOfTerms >= 2) {
+            $sequence[] = 1;
+        }
+
+        for ($i = 2; $i < $this->numberOfTerms; $i++) {
+
+            $nextNumber =
+                $sequence[$i - 1] + $sequence[$i - 2];
+
+            $sequence[] = $nextNumber;
+        }
+
+        return $sequence;
+    }
+
+    // 4. Display Result
+    public function displaySequence(): void
+    {
+        $sequence = $this->generateSequence();
+
+        echo implode(", ", $sequence);
+    }
 }
 
-$n = 10; 
-$fibonacciSequence = fibonacciLoop($n);
 
-echo implode(', ', $fibonacciSequence);
+// 5. Create Object
+$fibonacci = new Fibonacci(10);
+
+// 6. Call Method
+echo "<h2>Fibonacci Sequence</h2>";
+
+$fibonacci->displaySequence();
+
 ?>
