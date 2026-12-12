@@ -1,56 +1,219 @@
+
 <?php
-echo "<div style='background-color:lightyellow; color: pink; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ leap year ================</div>";
-$year = 2013;
-if ((($year % 4 == 0) && ($year % 100 != 0)) || ($year % 400 == 0)) {
-    echo "This year is a leap year";
-} else {
-    echo "This year is not a leap year";
-}
-echo "<br>";
-echo "<div style='background-color:lightyellow; color: pink; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ season ================</div>";
-$temperature = 27;
-if ($temperature < 20) {
-    echo "It is wintertime!";
-} else {
-    echo "It is summertime!";
-}
-echo "<br>";
-echo "<div style='background-color:lightyellow; color: pink; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ sum of the two integers ================</div>";
 
-$firstInteger = 2;
-$secondInteger = 2;
-if ($firstInteger == $secondInteger) {
-    $sum = ($firstInteger + $secondInteger) * 3;
-} else {
-    $sum = $firstInteger + $secondInteger;
-}
-echo $sum;
+// =====================================
+// 1. Leap Year
+// =====================================
 
-echo "<br>";
-echo "<div style='background-color:lightyellow; color: pink; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ Range ================</div>";
-for ($i = 200; $i <= 250; $i++) {
-    if ($i % 4 == 0) {
-        echo $i . ",";
+class LeapYear
+{
+    private int $year;
+
+    public function __construct(int $year)
+    {
+        $this->year = $year;
+    }
+
+    public function isLeapYear(): bool
+    {
+        return (
+            ($this->year % 4 === 0 && $this->year % 100 !== 0)
+            || ($this->year % 400 === 0)
+        );
     }
 }
-echo "<br>";
-echo "<div style='background-color:lightyellow; color: pink; font-size: 20px; font-weight: bold; padding: 10px; text-align: center; border-radius: 5px;  margin: 10px auto;'>
-============ unique random ================</div>";
 
-$min_range = 11;
-$max_range = 20;
-$count = 10;
-$random_numbers = array();
-while (count($random_numbers) < $count) {
-    $rand = rand($min_range, $max_range);
-    if (!in_array($rand, $random_numbers)) {
-        $random_numbers[] = $rand;
+
+// =====================================
+// 2. Temperature / Season
+// =====================================
+
+class Season
+{
+    private float $temperature;
+
+    public function __construct(float $temperature)
+    {
+        $this->temperature = $temperature;
+    }
+
+    public function getSeasonMessage(): string
+    {
+        if ($this->temperature < 20) {
+            return "It is wintertime!";
+        }
+
+        return "It is summertime!";
     }
 }
-echo implode(" ", $random_numbers);
+
+
+// =====================================
+// 3. Sum of Two Integers
+// =====================================
+
+class IntegerSum
+{
+    private int $firstInteger;
+    private int $secondInteger;
+
+    public function __construct(int $firstInteger, int $secondInteger)
+    {
+        $this->firstInteger = $firstInteger;
+        $this->secondInteger = $secondInteger;
+    }
+
+    public function calculateSum(): int
+    {
+        $sum = $this->firstInteger + $this->secondInteger;
+
+        if ($this->firstInteger === $this->secondInteger) {
+            return $sum * 3;
+        }
+
+        return $sum;
+    }
+}
+
+
+// =====================================
+// 4. Range - Divisible by 4
+// =====================================
+
+class NumberRange
+{
+    private int $start;
+    private int $end;
+
+    public function __construct(int $start, int $end)
+    {
+        if ($start > $end) {
+            throw new InvalidArgumentException(
+                "Start must be less than or equal to end."
+            );
+        }
+
+        $this->start = $start;
+        $this->end = $end;
+    }
+
+    public function getDivisibleNumbers(): array
+    {
+        $numbers = [];
+
+        for ($i = $this->start; $i <= $this->end; $i++) {
+
+            if ($i % 4 === 0) {
+                $numbers[] = $i;
+            }
+        }
+
+        return $numbers;
+    }
+}
+
+
+// =====================================
+// 5. Unique Random Numbers
+// =====================================
+
+class UniqueRandomNumbers
+{
+    private int $minRange;
+    private int $maxRange;
+    private int $count;
+
+    public function __construct(
+        int $minRange,
+        int $maxRange,
+        int $count
+    ) {
+        if ($minRange > $maxRange) {
+            throw new InvalidArgumentException(
+                "Minimum range cannot exceed maximum range."
+            );
+        }
+
+        $availableNumbers = $maxRange - $minRange + 1;
+
+        if ($count < 0 || $count > $availableNumbers) {
+            throw new InvalidArgumentException(
+                "Invalid count for the given range."
+            );
+        }
+
+        $this->minRange = $minRange;
+        $this->maxRange = $maxRange;
+        $this->count = $count;
+    }
+
+    public function generateNumbers(): array
+    {
+        $randomNumbers = [];
+
+        while (count($randomNumbers) < $this->count) {
+
+            $randomNumber = random_int(
+                $this->minRange,
+                $this->maxRange
+            );
+
+            if (!in_array($randomNumber, $randomNumbers, true)) {
+
+                $randomNumbers[] = $randomNumber;
+            }
+        }
+
+        return $randomNumbers;
+    }
+}
+
+
+// =====================================
+// Main Program - Create Objects
+// =====================================
+
+// 1. Leap Year
+echo "<h3>Leap Year</h3>";
+
+$leapYear = new LeapYear(2013);
+
+if ($leapYear->isLeapYear()) {
+    echo "This year is a leap year.";
+} else {
+    echo "This year is not a leap year.";
+}
+
+
+// 2. Season
+echo "<h3>Season</h3>";
+
+$season = new Season(27);
+
+echo $season->getSeasonMessage();
+
+
+// 3. Sum
+echo "<h3>Sum of Integers</h3>";
+
+$integerSum = new IntegerSum(2, 2);
+
+echo $integerSum->calculateSum();
+
+
+// 4. Range
+echo "<h3>Range</h3>";
+
+$range = new NumberRange(200, 250);
+
+echo implode(", ", $range->getDivisibleNumbers());
+
+
+// 5. Unique Random Numbers
+echo "<h3>Unique Random Numbers</h3>";
+
+$randomNumbers = new UniqueRandomNumbers(11, 20, 10);
+
+echo implode(" ", $randomNumbers->generateNumbers());
 
 ?>
